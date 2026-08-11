@@ -12,8 +12,11 @@ export function Hero() {
         <p className="hero__meta hero__meta--services">
           Websites / Software / Photography
         </p>
-        <a className="hero__cta" href="#contact">
-          Start a project →
+        <a className="hero__cta interactive-link" href="#contact">
+          <span className="interactive-link__label">Start a project</span>
+          <span className="interactive-link__arrow" aria-hidden="true">
+            →
+          </span>
         </a>
       </div>
     </section>

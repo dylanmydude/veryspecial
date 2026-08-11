@@ -9,13 +9,19 @@ export function Header() {
         <nav className="site-header__navigation" aria-label="Primary navigation">
           <ul>
             <li>
-              <a href="#work">WORK</a>
+              <a className="interactive-link" href="#work">
+                <span className="interactive-link__label">WORK</span>
+              </a>
             </li>
             <li>
-              <a href="#services">SERVICES</a>
+              <a className="interactive-link" href="#services">
+                <span className="interactive-link__label">SERVICES</span>
+              </a>
             </li>
             <li>
-              <a href="#contact">CONTACT</a>
+              <a className="interactive-link" href="#contact">
+                <span className="interactive-link__label">CONTACT</span>
+              </a>
             </li>
           </ul>
         </nav>

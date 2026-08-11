@@ -17,14 +17,20 @@ export function SelectedWork() {
           </header>
 
           <figure className="project-feature__media">
-            <Image
-              className="project-feature__image"
-              src="/work/dylan-luke/hero.webp"
-              alt="Dylan Luke Photography homepage with layered architectural photographs and large Dylan Luke lettering"
-              width={1920}
-              height={894}
-              sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1495px) 92vw, 1400px"
-            />
+            <a
+              className="project-feature__media-link"
+              href="https://dylanluke.com"
+              aria-label="View the Dylan Luke Photography project"
+            >
+              <Image
+                className="project-feature__image"
+                src="/work/dylan-luke/hero.webp"
+                alt="Dylan Luke Photography homepage with layered architectural photographs and large Dylan Luke lettering"
+                width={1920}
+                height={894}
+                sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1495px) 92vw, 1400px"
+              />
+            </a>
           </figure>
 
           <div className="editorial-grid project-feature__details">
@@ -48,8 +54,14 @@ export function SelectedWork() {
               layouts and fast static delivery.
             </p>
 
-            <a className="project-feature__cta" href="https://dylanluke.com">
-              View project →
+            <a
+              className="project-feature__cta interactive-link"
+              href="https://dylanluke.com"
+            >
+              <span className="interactive-link__label">View project</span>
+              <span className="interactive-link__arrow" aria-hidden="true">
+                →
+              </span>
             </a>
           </div>
         </article>
