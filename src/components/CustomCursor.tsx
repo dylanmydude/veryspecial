@@ -4,10 +4,16 @@ import { useEffect, useRef } from "react";
 
 const DEFAULT_DIAMETER = 16;
 const POSITION_LERP = 0.18;
+const ROTATION_LERP = 0.85;
 const MAGNETIC_ATTRACTION = 0.12;
 const MAX_CURSOR_ATTRACTION = 6;
-const MAX_STRETCH = 0.55;
+const STRETCH_START_SPEED = 1.5;
+const STRETCH_FULL_SPEED = 16;
+const STRETCH_SENSITIVITY = 0.75;
+const MAX_STRETCH = 0.62;
 const MIN_VERTICAL_SCALE = 0.85;
+const MAX_TRAIL_OPACITY = 0.24;
+const MAX_TRAIL_SCALE = 1.35;
 
 function clamp(value: number, minimum: number, maximum: number) {
   return Math.min(Math.max(value, minimum), maximum);
@@ -53,7 +59,6 @@ export function CustomCursor() {
     let velocityTarget = 0;
     let stretch = 0;
     let angle = 0;
-    let angleTarget = 0;
     let pressScale = 1;
     let pressScaleTarget = 1;
     let activeTarget: HTMLElement | null = null;
@@ -162,20 +167,40 @@ export function CustomCursor() {
       renderedY += (targetY - renderedY) * POSITION_LERP;
       velocity += (velocityTarget - velocity) * 0.22;
       velocityTarget *= 0.78;
-      angle = interpolateAngle(angle, angleTarget, 0.2);
+
+      const pointerOffsetX = pointerX - renderedX;
+      const pointerOffsetY = pointerY - renderedY;
+
+      if (Math.hypot(pointerOffsetX, pointerOffsetY) > 0.1) {
+        const angleTarget = (Math.atan2(pointerOffsetY, pointerOffsetX) * 180) / Math.PI;
+        angle = interpolateAngle(angle, angleTarget, ROTATION_LERP);
+      }
 
       const stretchLimit = interactive ? 0.18 : MAX_STRETCH;
-      const stretchTarget = Math.min((velocity / 24) * MAX_STRETCH, stretchLimit);
+      const stretchProgress = Math.pow(
+        clamp(
+          (velocity - STRETCH_START_SPEED) / (STRETCH_FULL_SPEED - STRETCH_START_SPEED),
+          0,
+          1,
+        ),
+        STRETCH_SENSITIVITY,
+      );
+      const stretchTarget = Math.min(stretchProgress * MAX_STRETCH, stretchLimit);
       stretch += (stretchTarget - stretch) * 0.2;
       pressScale += (pressScaleTarget - pressScale) * 0.25;
 
       const horizontalScale = (1 + stretch) * pressScale;
       const verticalScale = Math.max(MIN_VERTICAL_SCALE, 1 - stretch * 0.28) * pressScale;
+      const trailProgress = clamp(stretch / MAX_STRETCH, 0, 1);
+      const trailOpacity = trailProgress * MAX_TRAIL_OPACITY;
+      const trailScale = 1 + trailProgress * (MAX_TRAIL_SCALE - 1);
 
       const cursorTransform = `translate3d(${renderedX}px, ${renderedY}px, 0) translate(-50%, -50%) rotate(${angle}deg) scaleX(${horizontalScale}) scaleY(${verticalScale})`;
 
       for (const cursorLayer of cursorLayers) {
         cursorLayer.style.transform = cursorTransform;
+        cursorLayer.style.setProperty("--cursor-trail-opacity", `${trailOpacity}`);
+        cursorLayer.style.setProperty("--cursor-trail-scale", `${trailScale}`);
       }
 
       frameId = window.requestAnimationFrame(render);
@@ -203,10 +228,6 @@ export function CustomCursor() {
         const normalizedVelocity = Math.hypot(movementX, movementY) * (16.67 / elapsed);
 
         velocityTarget = Math.min(normalizedVelocity, 48);
-
-        if (normalizedVelocity > 0.2) {
-          angleTarget = (Math.atan2(movementY, movementX) * 180) / Math.PI;
-        }
 
         lastPointerX = pointerX;
         lastPointerY = pointerY;
@@ -291,6 +312,8 @@ export function CustomCursor() {
 
       for (const cursorLayer of cursorLayers) {
         cursorLayer.style.setProperty("--cursor-diameter", `${DEFAULT_DIAMETER}px`);
+        cursorLayer.style.setProperty("--cursor-trail-opacity", "0");
+        cursorLayer.style.setProperty("--cursor-trail-scale", "1");
         cursorLayer.style.transform = "translate3d(-100px, -100px, 0)";
       }
     };

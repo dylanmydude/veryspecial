@@ -46,8 +46,16 @@ body {
   margin: 0;
   background: var(--color-background);
   color: var(--color-foreground);
+  cursor: default;
   font-size: var(--type-body);
   line-height: 1.5;
+}
+
+a,
+button:not(:disabled),
+[role="button"],
+summary {
+  cursor: pointer;
 }
 
 a {
@@ -448,6 +456,8 @@ p {
 
 .custom-cursor {
   --cursor-diameter: 1rem;
+  --cursor-trail-opacity: 0;
+  --cursor-trail-scale: 1;
 
   position: fixed;
   top: 0;
@@ -474,6 +484,21 @@ p {
 .custom-cursor--inverted {
   background: #ffffff;
   mix-blend-mode: difference;
+}
+
+.custom-cursor--inverted::before {
+  position: absolute;
+  top: 50%;
+  right: 65%;
+  width: 70%;
+  height: 30%;
+  border-radius: 999px 0 0 999px;
+  background: inherit;
+  content: "";
+  filter: blur(0.125rem);
+  opacity: var(--cursor-trail-opacity);
+  transform: translateY(-50%) scaleX(var(--cursor-trail-scale));
+  transform-origin: right center;
 }
 
 .custom-cursor--project {
