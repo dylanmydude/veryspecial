@@ -20,7 +20,11 @@ export function SelectedWork() {
             <a
               className="project-feature__media-link"
               href="https://dylanluke.com"
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label="View the Dylan Luke Photography project"
+              data-cursor="60"
+              data-cursor-variant="project"
             >
               <Image
                 className="project-feature__image"
@@ -57,6 +61,10 @@ export function SelectedWork() {
             <a
               className="project-feature__cta interactive-link"
               href="https://dylanluke.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="58"
+              data-magnetic="3"
             >
               <span className="interactive-link__label">View project</span>
               <span className="interactive-link__arrow" aria-hidden="true">

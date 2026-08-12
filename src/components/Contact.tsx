@@ -7,7 +7,12 @@ export function Contact() {
           <span className="contact-section__heading-line">IN MIND?</span>
         </h2>
 
-        <a className="contact-section__email" href="mailto:hello@veryspecial.co.za">
+        <a
+          className="contact-section__email"
+          href="mailto:hello@veryspecial.co.za"
+          data-cursor="60"
+          data-magnetic="3"
+        >
           hello@veryspecial.co.za
         </a>
       </div>
