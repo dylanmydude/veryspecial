@@ -57,6 +57,31 @@ export function SelectedWork() {
 
           <ProjectCarousel />
         </article>
+
+        <div className="concept-work" aria-labelledby="concept-work-heading">
+          <h3 className="concept-work__heading" id="concept-work-heading">
+            Independent concepts
+          </h3>
+          <p className="concept-work__note">
+            Unofficial redesign demonstrations by VERYSPECIAL.
+          </p>
+          <ul className="concept-work__list">
+            {[
+              { name: "Blue Elephant Valets", href: "https://blueelephant.veryspecial.co.za/" },
+              { name: "San Tomato", href: "https://santomato.veryspecial.co.za/" },
+              { name: "Halvorsen Logistics", href: "https://halvorsen.veryspecial.co.za/" },
+            ].map((project, index) => (
+              <li key={project.href}>
+                <span className="concept-work__number">0{index + 2}</span>
+                <a href={project.href} target="_blank" rel="noopener noreferrer">
+                  {project.name}
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <span className="concept-work__kind">Concept</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
