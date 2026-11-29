@@ -60,13 +60,14 @@ export function SelectedWork() {
 
         <div className="concept-work" aria-labelledby="concept-work-heading">
           <h3 className="concept-work__heading" id="concept-work-heading">
-            Independent concepts
+            Concept Projects
           </h3>
           <p className="concept-work__note">
             Unofficial redesign demonstrations by VERYSPECIAL.
           </p>
           <ul className="concept-work__list">
             {[
+              { name: "BSC Laboratory", href: "https://bsc.veryspecial.co.za/" },
               { name: "Blue Elephant Valets", href: "https://blueelephant.veryspecial.co.za/" },
               { name: "San Tomato", href: "https://santomato.veryspecial.co.za/" },
               { name: "Halvorsen Logistics", href: "https://halvorsen.veryspecial.co.za/" },
